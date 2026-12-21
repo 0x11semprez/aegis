@@ -39,6 +39,7 @@ aegis/
 
 ```bash
 git clone git@github.com:EpitechBachelorPromo2028/B-SPE-314-PAR-3-1-aegis-23.git
+mv B-SPE-314-PAR-3-1-aegis-23 aegis
 cd aegis
 pip install -r requirements.txt
 cd spoofing/asodi && make
