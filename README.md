@@ -1,5 +1,3 @@
-# Asodi
-
 <p align="center">
   <img src="docs/asodi-logo.png" alt="Asodi logo" width="600">
 </p>
