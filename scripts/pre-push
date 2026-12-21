@@ -1,0 +1,46 @@
+#!/bin/bash
+# Pre-push hook: blocks push if lint or format checks fail.
+# Install: cp scripts/pre-push .git/hooks/pre-push && chmod +x .git/hooks/pre-push
+
+FAILED=0
+
+# Python checks
+PY_FILES=$(find removal/ spoofing/analysis/ scripts/ -name '*.py' 2>/dev/null)
+if [ -n "$PY_FILES" ]; then
+    if command -v ruff &>/dev/null; then
+        echo "[pre-push] Running ruff lint..."
+        ruff check removal/ spoofing/analysis/ scripts/ || FAILED=1
+
+        echo "[pre-push] Running ruff format check..."
+        ruff format --check removal/ spoofing/analysis/ scripts/ || FAILED=1
+    else
+        echo "[pre-push] WARNING: ruff not found, skipping Python checks"
+    fi
+fi
+
+# C checks
+C_FILES=$(find spoofing/asodi/ removal/metrics/ -name '*.c' -o -name '*.h' 2>/dev/null)
+if [ -n "$C_FILES" ]; then
+    if command -v cppcheck &>/dev/null; then
+        echo "[pre-push] Running cppcheck..."
+        echo "$C_FILES" | xargs cppcheck --enable=warning,style --error-exitcode=1 --suppress=missingIncludeSystem || FAILED=1
+    else
+        echo "[pre-push] WARNING: cppcheck not found, skipping C lint"
+    fi
+
+    if command -v clang-format &>/dev/null; then
+        echo "[pre-push] Running clang-format check..."
+        echo "$C_FILES" | xargs clang-format --dry-run --Werror 2>&1 || FAILED=1
+    else
+        echo "[pre-push] WARNING: clang-format not found, skipping C format check"
+    fi
+fi
+
+if [ "$FAILED" -ne 0 ]; then
+    echo ""
+    echo "[pre-push] BLOCKED: fix errors above before pushing."
+    exit 1
+fi
+
+echo "[pre-push] All checks passed."
+exit 0
