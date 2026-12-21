@@ -1,5 +1,9 @@
 # Asodi
 
+<p align="center">
+  <img src="docs/asodi-logo.png" alt="Asodi logo" width="400">
+</p>
+
 Named after Antisocial Personality Disorder. Give it an image and it feels compelled to seal it, whether it should or not.
 
 An Epitech project (AEGIS). The Ministry of Aegis stamps every image with an invisible watermark and promises two things: the mark cannot be removed, and the seal cannot be forged. We put both claims through their paces.
