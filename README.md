@@ -1,7 +1,7 @@
 # Asodi
 
 <p align="center">
-  <img src="docs/asodi-logo.png" alt="Asodi logo" width="400">
+  <img src="docs/asodi-logo.png" alt="Asodi logo" width="600">
 </p>
 
 Named after Antisocial Personality Disorder. Give it an image and it feels compelled to seal it, whether it should or not.
