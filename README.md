@@ -38,7 +38,7 @@ asodi/
 ## Setup
 
 ```bash
-git clone <repo-url>
+git clone git@github.com:EpitechBachelorPromo2028/B-SPE-314-PAR-3-1-aegis-23.git
 cd aegis
 pip install -r requirements.txt
 cd spoofing/asodi && make
