@@ -8,16 +8,6 @@ An Epitech project (AEGIS). The Ministry of Aegis stamps every image with an inv
 
 Everything here is fictional. The Ministry, its seal, and its documents do not exist. Applying these techniques to real systems is illegal.
 
-## Part 1: removal
-
-We watermark images with TrustMark (Adobe, open source), then try to erase the mark without visible damage. The attacks range from JPEG compression and blur to diffusion-based regeneration and adversarial perturbation. Each one is scored on how well it erases the watermark (bit accuracy, detection rate) and how much it hurts the image (PSNR, SSIM, LPIPS).
-
-Destroying the image to kill the watermark counts as failure.
-
-## Part 2: spoofing
-
-We receive a compiled sealer and 200 clean images: 160 public (the program seals them on request) and 40 protected (it refuses). By studying what the sealer changes, reverse engineering the binary, and writing our own sealer in C, we try to pass the Ministry's own verification. At the defense, Asodi seals the 40 protected images live.
-
 ## Ethics
 
 A tool that forges official seals is antisocial by design. The same techniques could strip watermarks from copyrighted images or stamp forged seals on falsified documents. We write about these risks openly because that is what the project is about: figuring out where a traceability system breaks.
@@ -56,15 +46,6 @@ cd spoofing/asodi && make
 ```
 
 Full command sequence in the [runbook](docs/RUNBOOK.md).
-
-## Tracking
-
-GitHub Issues and Milestones:
-
-- M0: structure, environment, reproducibility
-- M1: dataset, attacks, metrics, comparison
-- M2: seal analysis, prototype, Asodi sealer, forgery
-- M3: report, ethics, live demo from clean clone
 
 ## License
 
