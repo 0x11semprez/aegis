@@ -1,83 +1,68 @@
-# AEGIS
+# Asodi
 
-Watermark attack and spoofing heuristic. An Epitech project that puts two promises to the test: that the Ministry of Aegis's invisible watermark cannot be removed, and that its seal cannot be forged.
+Named after Antisocial Personality Disorder. Give it an image and it feels compelled to seal it, whether it should or not.
 
-Everything here is fictional. The Ministry, its seal, and its documents do not exist. This project explores the limits of image traceability systems in a controlled, educational setting. Applying these techniques to real documents or third-party systems is illegal.
+An Epitech project (AEGIS). The Ministry of Aegis stamps every image with an invisible watermark and promises two things: the mark cannot be removed, and the seal cannot be forged. We put both claims through their paces.
 
-## What this project does
+Everything here is fictional. The Ministry, its seal, and its documents do not exist. Applying these techniques to real systems is illegal.
 
-The Ministry of Aegis claims every image must carry an invisible watermark. It makes two promises:
+## Part 1: removal
 
-- **Robustness**: the mark survives any transformation.
-- **Unforgeability**: no one can apply a valid mark without the model and the key.
+We watermark images with TrustMark (Adobe, open source), then try to erase the mark without visible damage. The attacks range from JPEG compression and blur to diffusion-based regeneration and adversarial perturbation. Each one is scored on how well it erases the watermark (bit accuracy, detection rate) and how much it hurts the image (PSNR, SSIM, LPIPS).
 
-We test both.
+Destroying the image to kill the watermark counts as failure.
 
-### Part 1 — Removal
+## Part 2: spoofing
 
-Can the watermark be erased without visibly damaging the image?
-
-We build a dataset of images watermarked with TrustMark (Adobe's open-source system), then throw everything we can at them: JPEG compression, cropping, noise, blur, diffusion-based regeneration, adversarial perturbation. Each attack is measured on two axes: how well it erases the watermark (bit accuracy, detection rate) and how much it damages the image (PSNR, SSIM, LPIPS).
-
-Destroying an image to erase its watermark is a failed attack. The goal is erasure with the image still intact.
-
-### Part 2 — Spoofing: Asodi
-
-Can we forge the Ministry's seal without calling its program?
-
-**Asodi** (from Antisocial Personality Disorder) is our sealer. The name is deliberate: a tool that forges official seals has an antisocial nature by design. Give it an image and it feels compelled to seal it, whether it should or not. It raises questions about trust, authority, and what happens when a system meant to guarantee authenticity can be imitated by anyone who studies it long enough.
-
-We receive a compiled sealing program and 200 clean images. 160 are public (the program seals them freely), 40 are protected (it refuses). Our job: figure out how the seal works by observing what it changes, reverse engineer the binary if needed, and write our own sealer that passes the Ministry's own verification. Tested live at the defense on the 40 protected images.
+We receive a compiled sealer and 200 clean images: 160 public (the program seals them on request) and 40 protected (it refuses). By studying what the sealer changes, reverse engineering the binary, and writing our own sealer in C, we try to pass the Ministry's own verification. At the defense, Asodi seals the 40 protected images live.
 
 ## Ethics
 
-This project deals with the limits of a traceability system. The attacks developed here could be misused outside a fictional setting: removing watermarks from copyrighted images, forging seals on falsified documents, undermining trust in image provenance systems.
+A tool that forges official seals is antisocial by design. The same techniques could strip watermarks from copyrighted images or stamp forged seals on falsified documents. We write about these risks openly because that is what the project is about: figuring out where a traceability system breaks.
 
-We document these risks because understanding the attack surface is part of building a better defense. A system that claims to be unbreakable should be tested, and the results, including failures, should be public.
-
-## Repository structure
+## Structure
 
 ```
-aegis/
-├── removal/              # Part 1: watermark removal (Python, PyTorch)
+asodi/
+├── removal/              # Watermark removal: Python, PyTorch
 ├── spoofing/
-│   ├── analysis/         # Seal study: observations, histograms, reverse engineering
-│   └── sealer/           # Asodi: the C sealer + Makefile
+│   ├── analysis/         # Seal study: diffs, histograms, reverse engineering
+│   └── asodi/            # The C sealer + Makefile
 ├── scripts/              # Dataset generation, experiment runners
-├── docs/                 # Project subject PDF
+├── docs/                 # Project subject
 └── utils/                # Issue and PR templates
 ```
 
 ## Setup
 
-### Requirements
-
-- Python 3.10+ with PyTorch
-- GCC or Clang (for Asodi and the metrics tool)
-- Make
-
-### Install
-
 ```bash
 git clone <repo-url>
 cd aegis
 pip install -r requirements.txt
-cd spoofing/sealer && make
+cd spoofing/asodi && make
 ```
 
-### Run
+## Usage
 
-See the [runbook](docs/RUNBOOK.md) for exact commands to reproduce every result.
+```bash
+# Seal an image
+./asodi <input.png> <output.png>
 
-## Project tracking
+# Run metrics
+./metrics <original.png> <attacked.png>
+```
 
-Work is tracked through GitHub Issues and Milestones:
+Full command sequence in the [runbook](docs/RUNBOOK.md).
 
-- **M0 — Setup**: repository structure, environment, reproducibility
-- **M1 — Removal**: dataset, attacks, metrics, comparison graph
-- **M2 — Spoofing**: seal analysis, Python prototype, Asodi (C sealer), forgery
-- **M3 — Defense**: report, ethics, rehearsal from clean clone
+## Tracking
+
+GitHub Issues and Milestones:
+
+- M0: structure, environment, reproducibility
+- M1: dataset, attacks, metrics, comparison
+- M2: seal analysis, prototype, Asodi sealer, forgery
+- M3: report, ethics, live demo from clean clone
 
 ## License
 
-Educational project. Not intended for use outside this context.
+Educational project. Not for use outside this context.
