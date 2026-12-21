@@ -25,7 +25,7 @@ A tool that forges official seals is antisocial by design. The same techniques c
 ## Structure
 
 ```
-asodi/
+aegis/
 ├── removal/              # Watermark removal: Python, PyTorch
 ├── spoofing/
 │   ├── analysis/         # Seal study: diffs, histograms, reverse engineering
